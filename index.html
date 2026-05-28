@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SBTI人格测试 | 20题专业版</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        body {
+            background-color: #f7f9fc;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .title {
+            text-align: center;
+            font-size: 24px;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #718096;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .progress {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #4a5568;
+            font-weight: bold;
+        }
+
+        .question-box {
+            margin-bottom: 25px;
+            display: none;
+        }
+
+        .question-text {
+            font-size: 18px;
+            color: #2d3748;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .option-btn {
+            display: block;
+            width: 100%;
+            padding: 14px 20px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 10px;
+            background-color: #4299e1;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+            text-align: left;
+        }
+
+        .option-btn:hover {
+            background-color: #3182ce;
+        }
+
+        .result-box {
+            display: none;
+            text-align: center;
+        }
+
+        .result-title {
+            font-size: 26px;
+            color: #2d3748;
+            margin: 20px 0;
+        }
+
+        .result-type {
+            font-size: 32px;
+            color: #3182ce;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .result-desc {
+            font-size: 16px;
+            color: #4a5568;
+            line-height: 1.8;
+            text-align: left;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1 class="title">SBTI人格测试</h1>
+    <p class="subtitle">共20道题目，根据第一直觉选择即可</p>
+    <div class="progress" id="progress"></div>
+
+    <!-- 20道题目 -->
+    <div class="question-box" id="q1">
+        <p class="question-text">1. 聚会后你更倾向于？</p>
+        <button class="option-btn" onclick="next(1,'E')">A. 意犹未尽，想继续社交</button>
+        <button class="option-btn" onclick="next(1,'I')">B. 感到疲惫，需要独处恢复</button>
+    </div>
+
+    <div class="question-box" id="q2">
+        <p class="question-text">2. 你更关注？</p>
+        <button class="option-btn" onclick="next(2,'S')">A. 现实、细节、实际情况</button>
+        <button class="option-btn" onclick="next(2,'N')">B. 未来、可能性、灵感</button>
+    </div>
+
+    <div class="question-box" id="q3">
+        <p class="question-text">3. 做决定时更看重？</p>
+        <button class="option-btn" onclick="next(3,'T')">A. 逻辑、道理、公平</button>
+        <button class="option-btn" onclick="next(3,'F')">B. 感受、人情、和谐</button>
+    </div>
+
+    <div class="question-box" id="q4">
+        <p class="question-text">4. 生活方式更喜欢？</p>
+        <button class="option-btn" onclick="next(4,'J')">A. 有计划、有条理、确定</button>
+        <button class="option-btn" onclick="next(4,'P')">B. 自由、随性、灵活</button>
+    </div>
+
+    <div class="question-box" id="q5">
+        <p class="question-text">5. 认识你的人说你更像？</p>
+        <button class="option-btn" onclick="next(5,'E')">A. 开朗健谈、外向</button>
+        <button class="option-btn" onclick="next(5,'I')">B. 安静内敛、内向</button>
+    </div>
+
+    <div class="question-box" id="q6">
+        <p class="question-text">6. 学习新东西时你更在意？</p>
+        <button class="option-btn" onclick="next(6,'S')">A. 实用方法、步骤</button>
+        <button class="option-btn" onclick="next(6,'N')">B. 整体思路、原理</button>
+    </div>
+
+    <div class="question-box" id="q7">
+        <p class="question-text">7. 冲突发生时你优先？</p>
+        <button class="option-btn" onclick="next(7,'T')">A. 分析对错</button>
+        <button class="option-btn" onclick="next(7,'F')">B. 照顾情绪</button>
+    </div>
+
+    <div class="question-box" id="q8">
+        <p class="question-text">8. 出门前你习惯？</p>
+        <button class="option-btn" onclick="next(8,'J')">A. 提前做好详细计划</button>
+        <button class="option-btn" onclick="next(8,'P')">B. 走到哪算哪</button>
+    </div>
+
+    <div class="question-box" id="q9">
+        <p class="question-text">9. 你更擅长？</p>
+        <button class="option-btn" onclick="next(9,'E')">A. 带动气氛</button>
+        <button class="option-btn" onclick="next(9,'I')">B. 深度倾听</button>
+    </div>
+
+    <div class="question-box" id="q10">
+        <p class="question-text">10. 描述事情时你更偏向？</p>
+        <button class="option-btn" onclick="next(10,'S')">A. 实事求是、直白</button>
+        <button class="option-btn" onclick="next(10,'N')">B. 生动比喻、想象</button>
+    </div>
+
+    <div class="question-box" id="q11">
+        <p class="question-text">11. 给建议时你更倾向？</p>
+        <button class="option-btn" onclick="next(11,'T')">A. 理性直接</button>
+        <button class="option-btn" onclick="next(11,'F')">B. 温和委婉</button>
+    </div>
+
+    <div class="question-box" id="q12">
+        <p class="question-text">12. 任务截止前你会？</p>
+        <button class="option-btn" onclick="next(12,'J')">A. 提前完成、不拖延</button>
+        <button class="option-btn" onclick="next(12,'P')">B. 最后冲刺、效率更高</button>
+    </div>
+
+    <div class="question-box" id="q13">
+        <p class="question-text">13. 空闲时间你更喜欢？</p>
+        <button class="option-btn" onclick="next(13,'E')">A. 和朋友一起</button>
+        <button class="option-btn" onclick="next(13,'I')">B. 自己安静待着</button>
+    </div>
+
+    <div class="question-box" id="q14">
+        <p class="question-text">14. 你更相信？</p>
+        <button class="option-btn" onclick="next(14,'S')">A. 经验</button>
+        <button class="option-btn" onclick="next(14,'N')">B. 直觉</button>
+    </div>
+
+    <div class="question-box" id="q15">
+        <p class="question-text">15. 工作时你更在意？</p>
+        <button class="option-btn" onclick="next(15,'T')">A. 效率与结果</button>
+        <button class="option-btn" onclick="next(15,'F')">B. 氛围与关系</button>
+    </div>
+
+    <div class="question-box" id="q16">
+        <p class="question-text">16. 你更喜欢？</p>
+        <button class="option-btn" onclick="next(16,'J')">A. 整理、规划、清单</button>
+        <button class="option-btn" onclick="next(16,'P')">B. 随性、变化、惊喜</button>
+    </div>
+
+    <div class="question-box" id="q17">
+        <p class="question-text">17. 聊天时你更习惯？</p>
+        <button class="option-btn" onclick="next(17,'E')">A. 主动开口、多说话</button>
+        <button class="option-btn" onclick="next(17,'I')">B. 被动回应、多倾听</button>
+    </div>
+
+    <div class="question-box" id="q18">
+        <p class="question-text">18. 你更欣赏哪种人？</p>
+        <button class="option-btn" onclick="next(18,'S')">A. 踏实务实、脚踏实地</button>
+        <button class="option-btn" onclick="next(18,'N')">B. 脑洞大、有创意</button>
+    </div>
+
+    <div class="question-box" id="q19">
+        <p class="question-text">19. 评价事物时你更侧重？</p>
+        <button class="option-btn" onclick="next(19,'T')">A. 是否合理正确</button>
+        <button class="option-btn" onclick="next(19,'F')">B. 是否让人舒服</button>
+    </div>
+
+    <div class="question-box" id="q20">
+        <p class="question-text">20. 你更希望生活？</p>
+        <button class="option-btn" onclick="next(20,'J')">A. 稳定有序</button>
+        <button class="option-btn" onclick="next(20,'P')">B. 充满变化</button>
+    </div>
+
+    <!-- 结果展示 -->
+    <div class="result-box" id="result">
+        <h2 class="result-title">你的测试结果</h2>
+        <div class="result-type" id="type"></div>
+        <div class="result-desc" id="desc"></div>
+    </div>
+</div>
+
+<script>
+    // 计分
+    let score = { E:0, I:0, S:0, N:0, T:0, F:0, J:0, P:0 };
+    let current = 1;
+    const total = 20;
+
+    // 初始化显示第一题
+    showQuestion();
+
+    function showQuestion() {
+        document.getElementById("progress").innerText = `第 ${current}/${total} 题`;
+        document.querySelectorAll(".question-box").forEach((box, index) => {
+            box.style.display = (index + 1 === current) ? "block" : "none";
+        });
+    }
+
+    function next(num, type) {
+        score[type]++;
+        current++;
+        if (current > total) {
+            showResult();
+        } else {
+            showQuestion();
+        }
+    }
+
+    function showResult() {
+        // 计算人格类型
+        let eOrI = score.E > score.I ? "E" : "I";
+        let sOrN = score.S > score.N ? "S" : "N";
+        let tOrF = score.T > score.F ? "T" : "F";
+        let jOrP = score.J > score.P ? "J" : "P";
+        let type = eOrI + sOrN + tOrF + jOrP;
+
+        // 结果解读
+        const desc = {
+            "ISTJ": "检查员型｜踏实、负责、重视规则、做事严谨可靠，是团队里的稳定支柱。",
+            "ISFJ": "守护者型｜温和细心、有耐心、重视他人感受，默默付出、非常靠谱。",
+            "INFJ": "咨询师型｜理想主义、洞察力强、内心温暖，追求有意义的人生。",
+            "INTJ": "战略家型｜独立思考、逻辑强大、目光长远，擅长规划与解决复杂问题。",
+            "ISTP": "巧匠型｜冷静理性、动手能力强、灵活应变，喜欢解决实际问题。",
+            "ISFP": "艺术家型｜温柔敏感、热爱自由、注重当下，有独特的审美与创造力。",
+            "INFP": "治愈者型｜内心丰富、温柔善良、追求理想，擅长理解与包容他人。",
+            "INTP": "学者型｜好奇心强、热爱思考、逻辑缜密，喜欢探索理论与本质。",
+            "ESTP": "企业家型｜活力满满、社交能力强、即兴发挥出色，敢想敢做。",
+            "ESFP": "表演者型｜热情开朗、热爱生活、擅长活跃气氛，享受当下每一刻。",
+            "ENFP": "追梦人型｜充满创意、热情乐观、共情力强，永远对未来充满期待。",
+            "ENTP": "辩论家型｜思维敏捷、口才好、喜欢挑战，擅长创新与突破。",
+            "ESTJ": "管理者型｜果断直接、组织力强、重视效率，天生的领导者。",
+            "ESFJ": "东道主型｜热心友善、善于照顾人、重视和谐，非常受欢迎。",
+            "ENFJ": "教育家型｜魅力十足、善于鼓舞他人、有责任感，天生的引导者。",
+            "ENTJ": "指挥官型｜强势果断、目标明确、执行力拉满，擅长带领团队前进。"
+        };
+
+        // 展示结果
+        document.getElementById("progress").style.display = "none";
+        document.getElementById("type").innerText = type;
+        document.getElementById("desc").innerText = desc[type] || "独特的人格类型！";
+        document.getElementById("result").style.display = "block";
+    }
+</script>
+</body>
+</html>
